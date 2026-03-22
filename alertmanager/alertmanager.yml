@@ -1,0 +1,28 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: 'telegram'
+  group_by: ['alertname']
+  group_wait: 10s
+  group_interval: 5m
+  repeat_interval: 1h
+
+receivers:
+  - name: 'telegram'
+    telegram_configs:
+      - bot_token: '8729682156:AAHiFJAI1FRpcAkOygpA2E-HRjQNZdb0YfQ'
+        chat_id: 8729682156
+        parse_mode: 'HTML'
+        send_resolved: true
+        message: |
+          🚨 СЕРВЕР ЕСКЕРТУІ
+          🖥 Сервер: windows-machine
+          📊 Алерт түрі: {{ .GroupLabels.alertname }}
+          ⚠️ Күйі: {{ .GroupLabels.severity }}
+          {{ range .Alerts.Firing }}
+          ℹ️ {{ .Annotations.description }}
+          {{ end }}
+          🔧 Ұсыныс: Сервердің жағдайын тексеріңіз.
+
+inhibit_rules: []

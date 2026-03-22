@@ -1,0 +1,15 @@
+groups:
+  - name: windows_alerts
+    interval: 30s
+    rules:
+
+      # ==================== CPU ALERTS ====================
+      - alert: HighCPUUsage
+        expr: 100 * (1 - avg(rate(windows_cpu_time_total{mode="idle"}[5m]))) > 80
+        for: 30s
+        labels:
+          severity: warning
+          component: cpu
+        annotations:
+          summary: "High CPU usage detected"
+          description: "CPU usage is {{ $value | printf \"%.1f\" }}%"

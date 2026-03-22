@@ -1,0 +1,32 @@
+NumWorkers=1
+WorkPreference=0
+CoresPerTest=4
+ComputerGUID=93c22fef0e27bb9376140d211ded3e85
+StressTester=1
+UsePrimenet=0
+TortureHyperthreading=1
+MinTortureFFT=4
+MaxTortureFFT=8192
+TortureMem=11161
+TortureTime=6
+TortureWeak=1048576
+
+[Internals]
+OldCpuSpeed=3430
+NewCpuSpeedCount=0
+NewCpuSpeed=0
+V30OptionsConverted=1
+WGUID_version=2
+RollingAverage=1000
+RollingStartTime=0
+
+[Windows]
+Left=182
+Top=224
+Right=1622
+Bottom=964
+W1=0 0 1420 128 0 -1 -1 -1 -1
+W2=2 128 1420 257 0 -1 -1 -9 -38
+W3=0 257 1420 386 0 -1 -1 -1 -1
+W4=0 386 1420 515 0 -1 -1 -1 -1
+W5=0 515 1420 644 0 -1 -1 -1 -1
