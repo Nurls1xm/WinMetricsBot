@@ -90,11 +90,14 @@ services:
     container_name: admin_bot
     restart: unless-stopped
     environment:
-      - TELEGRAM_TOKEN=8651500011:AAGCO7NIBYt3VLOw01USODqbqkQcJhjNj5o
-      - TELEGRAM_CHAT_ID=8651500011
+      - TELEGRAM_TOKEN=8729682156:AAHiFJAI1FRpcAkOygpA2E-HRjQNZdb0YfQ
+      - TELEGRAM_CHAT_ID=1046597510
       - PROMETHEUS_URL=http://prometheus:9090
       - TZ=Asia/Almaty
     networks:
       - monitoring
+    ports:
+      - "5000:5000"
     depends_on:
       - prometheus
+      - alertmanager

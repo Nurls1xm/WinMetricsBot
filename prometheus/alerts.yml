@@ -10,6 +10,83 @@ groups:
         labels:
           severity: warning
           component: cpu
+          instance: "windows_exporter:9182"
         annotations:
           summary: "High CPU usage detected"
           description: "CPU usage is {{ $value | printf \"%.1f\" }}%"
+
+      # ==================== MEMORY ALERTS ====================
+      - alert: WindowsHighMemory
+        expr: ((windows_cs_physical_memory_bytes - windows_os_memory_available_bytes) / windows_cs_physical_memory_bytes) * 100 > 80
+        for: 30s
+        labels:
+          severity: warning
+          component: memory
+          instance: "windows_exporter:9182"
+        annotations:
+          summary: "High memory usage detected"
+          description: "Memory usage is {{ $value | printf \"%.1f\" }}%"
+
+      # ==================== DISK ALERTS ====================
+      - alert: WindowsHighDisk
+        expr: (1 - (windows_logical_disk_free_bytes{volume="C:"} / windows_logical_disk_size_bytes{volume="C:"})) * 100 > 80
+        for: 30s
+        labels:
+          severity: critical
+          component: disk
+          instance: "windows_exporter:9182"
+        annotations:
+          summary: "High disk usage detected"
+          description: "Disk C: usage is {{ $value | printf \"%.1f\" }}%"
+
+  - name: linux_alerts
+    interval: 30s
+    rules:
+
+      # ==================== CPU ALERTS ====================
+      - alert: LinuxHighCPU
+        expr: (100 - (avg(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)) > 80
+        for: 30s
+        labels:
+          severity: warning
+          component: cpu
+          instance: "node_exporter:9100"
+        annotations:
+          summary: "High CPU usage detected"
+          description: "CPU usage is {{ $value | printf \"%.1f\" }}%"
+
+      # ==================== MEMORY ALERTS ====================
+      - alert: LinuxHighMemory
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 80
+        for: 30s
+        labels:
+          severity: warning
+          component: memory
+          instance: "node_exporter:9100"
+        annotations:
+          summary: "High memory usage detected"
+          description: "Memory usage is {{ $value | printf \"%.1f\" }}%"
+
+      # ==================== DISK ALERTS ====================
+      - alert: LinuxHighDisk
+        expr: (1 - (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"})) * 100 > 80
+        for: 30s
+        labels:
+          severity: critical
+          component: disk
+          instance: "node_exporter:9100"
+        annotations:
+          summary: "High disk usage detected"
+          description: "Disk usage is {{ $value | printf \"%.1f\" }}%"
+
+      # ==================== LOAD ALERTS ====================
+      - alert: LinuxHighLoad
+        expr: node_load1 > 4
+        for: 30s
+        labels:
+          severity: warning
+          component: load
+          instance: "node_exporter:9100"
+        annotations:
+          summary: "High load average detected"
+          description: "Load 1m is {{ $value | printf \"%.2f\" }}"
